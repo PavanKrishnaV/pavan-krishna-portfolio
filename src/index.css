@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Space Grotesk', 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand signature palette inspired by retro-futurist cobalt instrument UI */
+  --cobalt: #1e22c0;
+  --cobalt-bright: #3a46e6;
+  --cobalt-electric: #5566ff;
+  --cobalt-deep: #10136f;
+
+  /* Light architectural ivory-paper drafting mode (inspired by haoqi.design) */
+  --bg: #f7f6f1;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eeece4;
+  --ink: #0b0d17;
+  --ink-secondary: #393f52;
+  --ink-muted: #697086;
+  --line: rgba(11, 13, 23, 0.11);
+  --line-strong: rgba(11, 13, 23, 0.22);
+  --grid-line: rgba(11, 13, 23, 0.05);
+  --accent: #1e22c0;
+  --accent-soft: rgba(30, 34, 192, 0.08);
+  --accent-contrast: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(30, 34, 192, 0.18);
+  --hud-bg: rgba(247, 246, 241, 0.8);
+}
+
+[data-theme='dark'] {
+  --bg: #060811;
+  --bg-elevated: #0c1021;
+  --bg-subtle: #11162c;
+  --ink: #f1f3fb;
+  --ink-secondary: #b7bdd3;
+  --ink-muted: #78809c;
+  --line: rgba(241, 243, 251, 0.11);
+  --line-strong: rgba(241, 243, 251, 0.24);
+  --grid-line: rgba(255, 255, 255, 0.048);
+  --accent: #5c6cff;
+  --accent-soft: rgba(92, 108, 255, 0.14);
+  --accent-contrast: #ffffff;
+  --glass-bg: rgba(14, 18, 38, 0.62);
+  --glass-border: rgba(114, 128, 255, 0.26);
+  --hud-bg: rgba(6, 8, 17, 0.76);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::selection {
+    background-color: var(--cobalt-bright);
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Faint architectural drafting grid */
+.drafting-grid {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+@media (max-width: 768px) {
+  .drafting-grid {
+    background-size: 56px 56px;
+  }
+}
+
+/* Cobalt hero & footer crosshair grid */
+.cobalt-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+@media (max-width: 768px) {
+  .cobalt-grid {
+    background-size: 56px 56px;
+  }
+}
+
+/* Custom Beer-Lambert inspired refractive glass panel */
+.glass-prism {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(30, 34, 192, 0.14),
+    0 24px 60px -28px rgba(14, 18, 84, 0.35);
+}
+
+/* Animated hairline underline */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Custom cursor hiding only on fine pointer desktop */
+@media (pointer: fine) and (min-width: 1024px) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+/* Star-6 glint pulse */
+@keyframes starPulse {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: rotate(30deg) scale(1.18);
+    opacity: 1;
+  }
+}
+
+.star-pulse {
+  animation: starPulse 4.6s ease-in-out infinite;
+}
+
+@keyframes globeSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.globe-spin {
+  animation: globeSpin 16s linear infinite;
+}
+
+/* Sound waveform bar animation */
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar-1 {
+  animation: waveBar 0.9s ease-in-out infinite;
+}
+.wave-bar-2 {
+  animation: waveBar 0.75s ease-in-out 0.18s infinite;
+}
+.wave-bar-3 {
+  animation: waveBar 1.05s ease-in-out 0.32s infinite;
+}
+
+/* Subtle diagonal cobalt streak */
+.cobalt-stage {
+  background:
+    radial-gradient(120% 80% at 15% 10%, rgba(115, 242, 255, 0.24) 0%, transparent 48%),
+    radial-gradient(95% 75% at 88% 18%, rgba(186, 126, 255, 0.22) 0%, transparent 52%),
+    radial-gradient(90% 70% at 85% 85%, rgba(14, 17, 108, 0.9) 0%, transparent 60%),
+    linear-gradient(132deg, #121587 0%, #1e22c0 38%, #2e38e2 64%, #181cae 100%);
+}
+
+/* Iridescent spectral display text shimmer */
+@keyframes iridescentShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.iridescent-text {
+  background: linear-gradient(105deg, #ffffff 0%, #8ff7ff 28%, #c9a7ff 56%, #ffffff 82%, #73f2ff 100%);
+  background-size: 260% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: iridescentShift 6.5s ease-in-out infinite;
+}
+
+/* Holographic iridescent sticker badge */
+.holo-badge {
+  background: linear-gradient(125deg, #d7ffff 0%, #b7cbff 35%, #f0c9ff 72%, #d7ffea 100%);
+  background-size: 220% 220%;
+  animation: iridescentShift 5.5s ease-in-out infinite;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iridescent-text,
+  .holo-badge {
+    animation: none !important;
+  }
+}
+
+/* Fine film grain overlay (ultra subtle) */
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 34, 192, 0.45);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cobalt-bright);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .star-pulse,
+  .globe-spin,
+  .wave-bar-1,
+  .wave-bar-2,
+  .wave-bar-3 {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
